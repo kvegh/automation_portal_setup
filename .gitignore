@@ -1,0 +1,5 @@
+# Filled-in cloud-init files hold an AAP API token and an OAuth client
+# secret in cleartext. Only the .example templates belong in git.
+cloud-init/user-data
+cloud-init/meta-data
+cloud-init/*.iso

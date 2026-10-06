@@ -1,0 +1,65 @@
+#cloud-config
+# Ansible automation portal RHEL appliance - first boot configuration.
+#
+# Copy to "user-data" (no extension), replace every <placeholder>, validate,
+# then build the cidata ISO. The filled-in copy carries an AAP API token and
+# an OAuth client secret: keep it out of git, or ansible-vault encrypt it.
+#
+# Without aap.host_url, aap.token, aap.oauth.client_id and
+# aap.oauth.client_secret the portal services do not start.
+
+users:
+    - name: admin
+      sudo: ALL=(ALL) NOPASSWD:ALL
+      ssh_authorized_keys:
+          # Keep the quotes.
+          - "<your-ssh-public-key>"
+
+aap:
+    host_url: "https://<aap-host>"
+    token: "<aap-api-token>"
+    # false when AAP serves a self-signed certificate
+    check_ssl: true
+    oauth:
+        client_id: "<oauth-client-id>"
+        client_secret: "<oauth-client-secret>"
+
+# Everything below is optional. Omitted values are auto-generated or
+# auto-detected.
+#
+# database:
+#     # builtin (default) or external. Use external for production.
+#     type: builtin
+#     builtin:
+#         password: auto
+#         admin_password: auto
+#     external:
+#         host: "<postgres-host>"
+#         port: 5432
+#         name: portal_db
+#         user: portal_user          # needs CREATEDB
+#         password: "<postgres-password>"
+#         ssl: true
+#
+# network:
+#     # HTTPS listen port; omit when using 443
+#     port: 443
+#     # Set when users reach the portal through a hostname, route or load
+#     # balancer. Auto-detected from the VM IP address when omitted.
+#     base_url: "https://portal.YOURDOMAIN.tld"
+#     # PEM bundle of extra CAs for Node.js to trust, e.g. for an external
+#     # PostgreSQL with a private CA
+#     node_extra_ca_certs: /etc/pki/ca-trust/source/anchors/custom-ca.pem
+#
+# security:
+#     backend_secret: auto
+#
+# Source control integration for content discovery. Cloud-init supports one
+# GitHub and one GitLab host; for more, define integrations: in
+# app-config.production.yaml instead.
+#
+# integrations:
+#     github:
+#         url: github.com
+#         # A GitHub App is preferred over a personal access token
+#         token: "<github-pat>"

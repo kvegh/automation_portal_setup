@@ -1,0 +1,16 @@
+# Cloud-init instance identity for the automation portal appliance.
+#
+# Copy to "meta-data" (no extension) alongside user-data, then build the ISO:
+#
+#     genisoimage -output cloud-init.iso -volid cidata -joliet -rock \
+#         user-data meta-data
+#
+# Cloud-init runs once per instance-id. To reapply configuration to an
+# existing VM, bump instance-id (portal-01 -> portal-02), rebuild the ISO,
+# reattach it and reboot.
+#
+# Not required for OpenShift Virtualization deployments - there the user-data
+# goes in a Secret and no meta-data file is used.
+
+instance-id: portal-01
+local-hostname: portal

@@ -6,6 +6,22 @@ as a self-service front end for AAP job templates.
 Step 1 of this project — the content of this README — is to settle on the
 simplest deployment method. Playbooks come after that.
 
+## AAP project label
+
+The user-selected Controller project label is **`automation_portal`** (decision
+recorded on 2026-12-13 CET). Use it on this project's owned job templates,
+workflow job templates, inventories and schedules when those objects exist. SCM
+Project objects themselves do not support these labels.
+
+The deployment-method study, cloud-init templates and manual procedure remain the
+current content. Ansible deployment and AAP-side prerequisite automation remain
+pending.
+
+This documentation selects the name only: it creates no AAP objects, does not
+deploy this project and does not claim that a live label has been applied. See
+[the decision history](design_decisions_history.md) for the scope and retained
+limitations.
+
 ## What automation portal is
 
 The self-service catalog layer on top of AAP. It synchronizes job templates,
